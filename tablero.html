@@ -974,6 +974,35 @@
       });
     });
 
+    // Leer parámetros de URL al cargar (?cat=... y ?q=...)
+    const urlParams = new URLSearchParams(window.location.search);
+    const catParam = urlParams.get('cat');
+    const qParam = urlParams.get('q');
+
+    if (qParam) {
+      searchQuery = qParam.toLowerCase().trim();
+      searchInput.value = qParam;
+    }
+
+    if (catParam) {
+      const targetBtn = Array.from(filterButtons).find(btn => btn.getAttribute('data-category') === catParam);
+      if (targetBtn) {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        targetBtn.classList.add('active');
+        currentCategory = catParam;
+      }
+    }
+
+    if (catParam || qParam) {
+      filtrarTablero();
+      setTimeout(() => {
+        const targetElement = document.getElementById('search-input');
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 150);
+    }
+
     // Lógica del filtro coordinada (categoría + texto de búsqueda)
     function filtrarTablero() {
       let matchCount = 0;
